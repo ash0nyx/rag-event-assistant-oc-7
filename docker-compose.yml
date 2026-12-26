@@ -1,6 +1,7 @@
 # One command to build and run the API and the Streamlit app:
 #   docker compose up --build
 #   API + Swagger: http://localhost:8000/docs   Chat + dashboard: http://localhost:8501
+#   No restart policy: the containers do not come back after a reboot; run the command again.
 services:
   api:
     build: .
@@ -10,7 +11,6 @@ services:
     env_file: .env           # MISTRAL_API_KEY, OPENAGENDA_API_KEY, RAG_API_KEY, LANGFUSE_* (optional)
     volumes:
       - ./data:/app/data     # index, CSV and interactions.db stay on the host; /rebuild updates them
-    restart: unless-stopped
 
   ui:
     image: puls-events-rag   # same image as the API, different command
@@ -31,4 +31,3 @@ services:
     depends_on:
       api:
         condition: service_healthy  # wait for the index and models to be loaded
-    restart: unless-stopped
